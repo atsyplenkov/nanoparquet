@@ -2,6 +2,12 @@
 
 ## nanoparquet (development version)
 
+- [`write_parquet()`](https://nanoparquet.r-lib.org/dev/reference/write_parquet.md)
+  and
+  [`read_parquet()`](https://nanoparquet.r-lib.org/dev/reference/read_parquet.md)
+  now preserve `POSIXct` time zones using Arrow metadata
+  ([\#140](https://github.com/r-lib/nanoparquet/issues/140)).
+
 - [`read_parquet()`](https://nanoparquet.r-lib.org/dev/reference/read_parquet.md)
   now reads dictionary encoded list columns correctly when the file has
   more than one row group

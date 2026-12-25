@@ -215,9 +215,10 @@ nanoparquet reaches version 1.0.0.
     converted types are read as an `hms` object, see the hms package.
 
 5.  The `TIMESTAMP` logical type and the `TIMESTAMP_MILLIS` and
-    `TIMESTAMP_MICROS` converted types are read as `POSIXct` objects. If
-    the logical type has the `UTC` flag set, then the time zone of the
-    `POSIXct` object is set to `UTC`.
+    `TIMESTAMP_MICROS` converted types are read as `POSIXct` objects.
+    The time zone is taken from the Arrow metadata when available and
+    enabled. Otherwise, if the logical type has the `UTC` flag set, the
+    time zone is set to `UTC`.
 
 6.  `INT32` is read as an integer vector (`INTSXP`).
 
@@ -319,7 +320,9 @@ uses the Arrow metadata in the Parquet file (if present), unless the
 The Arrow metadata is stored in the file level key-value metadata, with
 key `ARROW:schema`.
 
-Currently nanoparquet uses the Arrow metadata for two things:
+Currently nanoparquet uses the Arrow metadata for three things:
+
+- It stores and restores explicit time zones for `POSIXct` columns.
 
 - It uses it to detect factors. Without the Arrow metadata factors are
   read as string vectors.

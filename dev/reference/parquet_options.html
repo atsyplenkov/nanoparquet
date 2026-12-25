@@ -120,8 +120,8 @@ other tools that read row groups in parallel.</p></dd>
 <dd><p><code>TRUE</code> or <code>FALSE</code>. If <code>TRUE</code>, then
 <code><a href="read_parquet.html">read_parquet()</a></code> and <code><a href="read_parquet_schema.html">read_parquet_schema()</a></code> will make use of the Apache
 Arrow metadata to assign R classes to Parquet columns.
-This is currently used to detect factor columns, and to detect
-"difftime" columns.</p>
+This is used to detect factor and "difftime" columns and to restore
+time zones for "POSIXct" columns.</p>
 <p>If this option is <code>FALSE</code>:</p><ul><li><p>"factor" columns are read as character vectors.</p></li>
 <li><p>"difftime" columns are read as real numbers, meaning one
 of seconds, milliseconds, microseconds or nanoseconds. Impossible

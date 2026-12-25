@@ -132,8 +132,9 @@ a character vector with UTF-8 encoding.</p></li>
 converted types are read as an <code>hms</code> object, see the hms package.</p></li>
 <li><p>The <code>TIMESTAMP</code> logical type and the <code>TIMESTAMP_MILLIS</code> and
 <code>TIMESTAMP_MICROS</code> converted types are read as <code>POSIXct</code> objects.
-If the logical type has the <code>UTC</code> flag set, then the time zone of the
-<code>POSIXct</code> object is set to <code>UTC</code>.</p></li>
+The time zone is taken from the Arrow metadata when available and enabled.
+Otherwise, if the logical type has the <code>UTC</code> flag set, the time zone is
+set to <code>UTC</code>.</p></li>
 <li><p><code>INT32</code> is read as an integer vector (<code>INTSXP</code>).</p></li>
 <li><p><code>INT64</code> is read as a real vector (<code>REALSXP</code>) by default. If the
 <code>read_int64_type</code> option in <code><a href="parquet_options.html">parquet_options()</a></code> is set to <code>"integer64"</code>
@@ -194,7 +195,8 @@ Parquet file (if present), unless the <code>nanoparquet.use_arrow_metadata</code
 option is set to FALSE.</p>
 <p>The Arrow metadata is stored in the file level key-value metadata, with
 key <code>ARROW:schema</code>.</p>
-<p>Currently nanoparquet uses the Arrow metadata for two things:</p><ul><li><p>It uses it to detect factors. Without the Arrow metadata factors are
+<p>Currently nanoparquet uses the Arrow metadata for three things:</p><ul><li><p>It stores and restores explicit time zones for <code>POSIXct</code> columns.</p></li>
+<li><p>It uses it to detect factors. Without the Arrow metadata factors are
 read as string vectors.</p></li>
 <li><p>It uses it to detect <code>difftime</code> objects. Without the arrow metadata
 these are read as <code>INT64</code> columns, containing the time difference in
